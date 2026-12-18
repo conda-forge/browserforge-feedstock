@@ -16,16 +16,16 @@ build:
   number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  entry_points:
+      - browserforge=browserforge.__main__:main
 
 requirements:
   host:
     - python ${{ python_min }}.*
-    - poetry-core >=1.0.0
+    - hatchling >=1.25
     - pip
   run:
     - python >=${{ python_min }}
-    - click
-    - apify_fingerprint_datapoints
   run_constraints:
     - orjson *
 
@@ -34,7 +34,14 @@ tests:
       imports:
         - browserforge
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - script:
+    - browserforge --help
+    requirements:
+      run:
+        - python ${{ python_min }}.*
 
 about:
   summary: Intelligent browser header & fingerprint generator
