@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: browserforge
-  version: 1.2.4
+  version: "2.0.1"
 
 package:
   name: ${{ name|lower }}
@@ -10,22 +10,23 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/browserforge-${{ version }}.tar.gz
-  sha256: 05686473793769856ebd3528c69071f5be0e511260993e8b2ba839863711a0c4
+  sha256: a002eb31f47a20f897123917fe5147a6955264f43f1c59fac6ae26ef0c3dc3b4
 
 build:
   number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  python:
+    entry_points:
+      - browserforge=browserforge.__main__:main
 
 requirements:
   host:
     - python ${{ python_min }}.*
-    - poetry-core >=1.0.0
+    - hatchling >=1.25
     - pip
   run:
     - python >=${{ python_min }}
-    - click
-    - apify_fingerprint_datapoints
   run_constraints:
     - orjson *
 
@@ -34,7 +35,14 @@ tests:
       imports:
         - browserforge
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - script:
+    - browserforge --help
+    requirements:
+      run:
+        - python ${{ python_min }}.*
 
 about:
   summary: Intelligent browser header & fingerprint generator
