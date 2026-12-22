@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: browserforge
-  version: "2.0.1"
+  version: "2.1.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/browserforge-${{ version }}.tar.gz
-  sha256: a002eb31f47a20f897123917fe5147a6955264f43f1c59fac6ae26ef0c3dc3b4
+  sha256: e71569f2c3c9cf3de22400bec4bd5a2a171cf121098f83668a3e097123d25afc
 
 build:
   number: 0
@@ -39,7 +39,7 @@ tests:
         - ${{ python_min }}.*
         - "*"
   - script:
-    - browserforge --help
+      - browserforge --help
     requirements:
       run:
         - python ${{ python_min }}.*
