@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: browserforge
-  version: "2.1.0"
+  version: "2.1.1"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/browserforge-${{ version }}.tar.gz
-  sha256: e71569f2c3c9cf3de22400bec4bd5a2a171cf121098f83668a3e097123d25afc
+  sha256: e79e3c0a8fa14a934944dc0f815cf880411761a325f0b73e42de35cf59425f2b
 
 build:
   number: 0
